@@ -887,3 +887,4 @@ if (!isDesktopRuntime() && swContainer) {
 //     window.location.reload();
 //   });
 // }
+import './styles/nsi-theme.css';

@@ -12,8 +12,9 @@ interface StoryMeta {
 }
 
 const variantMeta = VARIANT_META[SITE_VARIANT] ?? VARIANT_META.full;
-const CANONICAL_URL = variantMeta.url;
-const PUBLIC_ORIGIN = new URL(variantMeta.url).origin;
+// Dristi: canonical/share URL follows the origin the app is served from.
+const CANONICAL_URL = typeof window !== 'undefined' ? `${window.location.origin}/` : variantMeta.url;
+const PUBLIC_ORIGIN = typeof window !== 'undefined' ? window.location.origin : new URL(variantMeta.url).origin;
 const API_ORIGIN = getCanonicalApiOrigin();
 const DEFAULT_IMAGE = `${PUBLIC_ORIGIN}/favico/${SITE_VARIANT === 'full' ? '' : SITE_VARIANT + '/'}og-image.png`;
 

@@ -1,0 +1,13 @@
+/* Dristi branding: insignia beside the header title. Colours, layout and
+   everything else stay on the stock theme. Loaded last from src/main.ts. */
+
+html .header .logo::before,
+html .header .logo-mobile::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+  width: 28px;
+  height: 28px;
+  background: url("/nsi/dristi-mark.png") center / contain no-repeat;
+}
