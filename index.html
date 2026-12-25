@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f3">
+    <meta name="description" content="A safety-first public information dashboard for community protection teams.">
+    <title>Dristi — Community safety intelligence</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Dristi home">
+          <span class="brand-mark" aria-hidden="true">d</span>
+          <span>dristi<span class="brand-period">.</span></span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="main-nav">
+          <a class="nav-link active" href="#overview" aria-current="page"><span class="nav-icon" aria-hidden="true">◫</span>Overview</a>
+          <a class="nav-link" href="#reports"><span class="nav-icon" aria-hidden="true">▤</span>Incident reports<span class="nav-count">12</span></a>
+          <a class="nav-link" href="#map-panel"><span class="nav-icon" aria-hidden="true">⌖</span>Area watch</a>
+          <a class="nav-link" href="#guidance"><span class="nav-icon" aria-hidden="true">♡</span>Safety guidance</a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <strong>People first</strong>
+          <p>Share patterns that help communities stay safe. Never publish identifying or precise location details.</p>
+          <a href="#safety-note">Read our safety principles <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="profile">
+          <span class="avatar" aria-hidden="true">CP</span>
+          <span class="profile-copy"><strong>Community desk</strong><small>Protection team</small></span>
+          <span class="profile-menu" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <main id="overview" class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="demo-badge"><span aria-hidden="true"></span> DEMO DATA</span>
+            <button class="icon-button" type="button" aria-label="Notifications">♧<i></i></button>
+            <span class="topbar-date">Thursday, 25 December</span>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="welcome-row" aria-labelledby="page-title">
+            <div>
+              <p class="eyebrow">COMMUNITY PROTECTION · DAILY BRIEFING</p>
+              <h1 id="page-title">Good morning, team <span aria-hidden="true">✳</span></h1>
+              <p class="welcome-copy">A clearer picture helps everyone make safer decisions.</p>
+            </div>
+            <button class="primary-button" id="open-report" type="button"><span aria-hidden="true">＋</span> Submit a report</button>
+          </section>
+
+          <section class="stats-grid" aria-label="Community safety summary">
+            <article class="stat-card">
+              <div class="stat-heading"><span>Reports this week</span><span class="stat-icon green" aria-hidden="true">▤</span></div>
+              <div class="stat-value">24 <span class="stat-change">↑ 3</span></div>
+              <p>Compared with last week</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-heading"><span>Areas to watch</span><span class="stat-icon amber" aria-hidden="true">⌖</span></div>
+              <div class="stat-value">4 <span class="stat-subtle">broad areas</span></div>
+              <p>Patterns needing a closer look</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-heading"><span>Verified sources</span><span class="stat-icon blue" aria-hidden="true">✓</span></div>
+              <div class="stat-value">86<span class="stat-percent">%</span></div>
+              <p>Reports with a traceable source</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-heading"><span>People reached</span><span class="stat-icon violet" aria-hidden="true">♡</span></div>
+              <div class="stat-value">1.2k</div>
+              <p>Through community advisories</p>
+            </article>
+          </section>
+
+          <section class="dashboard-grid">
+            <article class="panel map-panel" id="map-panel">
+              <div class="panel-heading">
+                <div><h2>Community pulse</h2><p>Generalized activity by area <span class="info-dot" title="Areas are intentionally broad to protect people.">i</span></p></div>
+                <button class="text-button" id="show-reports" type="button">View reports <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="map-wrap">
+                <div class="map-legend"><span><i class="legend-dot urgent"></i>Priority</span><span><i class="legend-dot monitor"></i>Monitoring</span></div>
+                <svg class="map-art" viewBox="0 0 700 360" role="img" aria-label="Illustrative, non-geographic community activity map">
+                  <path class="map-land" d="M52 49 116 37 159 55 205 42 238 61 283 42 325 63 371 46 406 61 452 49 491 71 533 57 582 83 617 72 656 107 642 139 660 171 627 196 640 223 610 245 616 278 585 294 564 328 525 315 492 337 454 322 423 344 389 326 354 345 325 319 288 332 259 308 225 320 198 297 165 303 143 279 109 284 95 252 65 241 75 210 49 190 68 163 43 138 65 113 48 85Z"/>
+                  <path class="map-road" d="M89 94c69 49 81 92 146 91s87-43 157-26 108 62 190 43m-394 67c61-53 132-49 177-20s90 21 145-4m-176-188c-3 62 28 92 13 146s12 68 49 97m147-227c-39 48-31 94-10 134s7 77-15 118"/>
+                  <path class="map-river" d="M60 229c81-37 111-23 154-56s76-29 125-12 83 12 125-24 90-21 157-61"/>
+                  <g class="map-area-label"><text x="152" y="125">NORTH DISTRICT</text><text x="349" y="133">CENTRAL DISTRICT</text><text x="485" y="258">EAST DISTRICT</text><text x="177" y="275">SOUTH DISTRICT</text></g>
+                  <g class="map-point point-urgent" tabindex="0" role="button" aria-label="View North district report" data-report="r1"><circle class="point-halo" cx="211" cy="145" r="18"/><circle class="point-core" cx="211" cy="145" r="7"/></g>
+                  <g class="map-point point-monitor" tabindex="0" role="button" aria-label="View Central district report" data-report="r2"><circle class="point-halo" cx="372" cy="198" r="18"/><circle class="point-core" cx="372" cy="198" r="7"/></g>
+                  <g class="map-point point-monitor" tabindex="0" role="button" aria-label="View East district report" data-report="r3"><circle class="point-halo" cx="523" cy="222" r="18"/><circle class="point-core" cx="523" cy="222" r="7"/></g>
+                </svg>
+                <div class="map-caption"><span class="map-caption-icon" aria-hidden="true">⌖</span><span><strong>North district</strong><small>2 reports need review</small></span><span class="caption-arrow" aria-hidden="true">↗</span></div>
+              </div>
+              <div class="map-footer"><span><span class="live-indicator"></span>Updated 18 minutes ago</span><span>Illustrative map · Not for navigation</span></div>
+            </article>
+
+            <article class="panel trends-panel" id="guidance">
+              <div class="panel-heading">
+                <div><h2>Weekly patterns</h2><p>Signals to help guide prevention</p></div>
+                <button class="more-button" type="button" aria-label="More pattern options">···</button>
+              </div>
+              <div class="trend-main"><div><strong>Online impersonation</strong><span>Publicly reported scam attempts</span></div><span class="trend-change">↑ 18%</span></div>
+              <div class="chart" aria-label="Illustrative trend chart showing reports over the past seven days">
+                <div class="chart-y"><span>12</span><span>8</span><span>4</span><span>0</span></div>
+                <div class="chart-area">
+                  <div class="grid-lines"><i></i><i></i><i></i><i></i></div>
+                  <svg viewBox="0 0 540 130" preserveAspectRatio="none" aria-hidden="true">
+                    <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7eb89a" stop-opacity=".25"/><stop offset="1" stop-color="#7eb89a" stop-opacity="0"/></linearGradient></defs>
+                    <path class="chart-fill" d="M0 92 C26 84 40 87 65 71 S103 83 130 65 S169 70 195 51 S236 65 260 47 S301 62 325 39 S365 55 390 29 S430 43 454 25 S496 34 540 10 L540 130 L0 130Z"/>
+                    <path class="chart-line" d="M0 92 C26 84 40 87 65 71 S103 83 130 65 S169 70 195 51 S236 65 260 47 S301 62 325 39 S365 55 390 29 S430 43 454 25 S496 34 540 10"/>
+                    <circle class="chart-last" cx="540" cy="10" r="4"/>
+                  </svg>
+                  <div class="chart-x"><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span></div>
+                </div>
+              </div>
+              <div class="trend-insight"><span aria-hidden="true">✳</span><p><strong>What this could mean</strong><br>More residents are reporting suspicious messages. Consider sharing the digital safety checklist.</p></div>
+            </article>
+          </section>
+
+          <section class="panel reports-panel" id="reports">
+            <div class="panel-heading reports-heading">
+              <div><h2>Recent reports</h2><p>Publicly sourced signals for community awareness</p></div>
+              <div class="report-tools">
+                <label class="search-box"><span aria-hidden="true">⌕</span><input id="report-search" type="search" placeholder="Search reports" aria-label="Search reports"></label>
+                <label class="filter-wrap"><span class="sr-only">Filter reports by status</span><select id="status-filter"><option value="all">All status</option><option value="Priority">Priority</option><option value="Monitoring">Monitoring</option><option value="Resolved">Resolved</option></select></label>
+              </div>
+            </div>
+            <div class="report-table-wrap">
+              <table>
+                <thead><tr><th scope="col">REPORT</th><th scope="col">AREA</th><th scope="col">SOURCE</th><th scope="col">CONFIDENCE</th><th scope="col">STATUS</th><th scope="col"><span class="sr-only">Open report</span></th></tr></thead>
+                <tbody id="report-list"></tbody>
+              </table>
+              <p id="empty-state" class="empty-state" hidden>No reports match that search. Try another term or status.</p>
+            </div>
+            <div class="table-footer"><span id="report-count">Showing reports</span><button class="text-button" id="clear-filters" type="button">Clear filters</button></div>
+          </section>
+
+          <footer id="safety-note" class="safety-footer">
+            <span aria-hidden="true">ⓘ</span>
+            <p><strong>Safety note:</strong> Reports are unverified signals, not proof of wrongdoing. Verify sources, avoid naming individuals, and share only what helps people stay safe.</p>
+            <a href="#overview">Our principles <span aria-hidden="true">↗</span></a>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="report-dialog" aria-labelledby="dialog-title">
+      <form id="report-form" method="dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">COMMUNITY SIGNAL</p><h2 id="dialog-title">Submit a safety report</h2></div><button class="close-button" type="button" id="close-report" aria-label="Close report form">×</button></div>
+        <p class="dialog-intro">Share a public, verifiable signal that can help protect your community. Do not include names, contact details, or exact addresses.</p>
+        <label class="form-field">Report title<input name="title" required maxlength="90" placeholder="e.g. Impersonation messages reported"></label>
+        <div class="form-row">
+          <label class="form-field">Category<select name="category" required><option value="">Choose a category</option><option>Online scam</option><option>Public safety</option><option>Community alert</option><option>Other concern</option></select></label>
+          <label class="form-field">General area<input name="area" required maxlength="50" placeholder="e.g. Central district"></label>
+        </div>
+        <label class="form-field">What was observed?<textarea name="summary" required maxlength="400" rows="3" placeholder="Describe the pattern without identifying anyone."></textarea></label>
+        <label class="form-field">Public source URL<input name="source" required type="url" placeholder="https://…"></label>
+        <label class="privacy-check"><input name="privacy" type="checkbox" required><span>I confirm this report contains no personal information or precise location data.</span></label>
+        <p class="form-error" id="form-error" role="alert" hidden>Use a secure https:// source link and remove any identifying details.</p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" id="cancel-report">Cancel</button><button class="primary-button" type="submit">Submit for review <span aria-hidden="true">→</span></button></div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
