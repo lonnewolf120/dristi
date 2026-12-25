@@ -11,3 +11,15 @@ html .header .logo-mobile::before {
   height: 28px;
   background: url("/nsi/dristi-mark.png") center / contain no-repeat;
 }
+
+/* Dristi: no Pro tier. Safety net for Pro markers the registry changes do not
+   reach (map-popup Pro previews, any leftover badge or banner slot). */
+.panel-pro-badge,
+.panel-toggle-pro-badge,
+.layer-pro-badge,
+.widget-pro-badge,
+.sector-pro-gate,
+.pro-banner-slot,
+.pro-banner {
+  display: none !important;
+}

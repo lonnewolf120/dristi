@@ -68,7 +68,7 @@ ARG VITE_ANALYTICS_ENABLED=true
 ARG VITE_LIVE_MEDIA_PANELS_ENABLED=true
 ARG VITE_COUNTRY_OVERRIDES_URL
 ARG VITE_PMTILES_URL
-RUN npm run build:pro
+# Dristi: no Pro tier, so the /pro pricing pages are not built.
 
 # Build the Vite frontend (outputs to dist/)
 # Skip blog build — blog-site has its own deps not installed here
@@ -77,7 +77,6 @@ RUN npx tsc && npx vite build
 # succeeding proves public/pro/ exists; it does NOT prove Vite copied it, and
 # docker/nginx.conf's SPA fallback would serve the dashboard shell at 200 for a
 # missing /pro rather than failing visibly.
-RUN test -s dist/pro/index.html && test -s dist/pro/welcome.html
 # docker/nginx.conf's error_page points 5xx at /500.html; if the copy ever
 # breaks, nginx silently falls back to its stock error page.
 RUN test -s dist/500.html

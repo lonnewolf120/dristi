@@ -1213,6 +1213,16 @@ const ENERGY_MOBILE_MAP_LAYERS: MapLayers = {
 
 type PanelVariant = 'full' | 'tech' | 'finance' | 'commodity' | 'energy' | 'happy';
 
+// Dristi: no Pro tier. Drop Pro-only panels and clear the Pro marker on the rest,
+// in place, before any registry below is built from these maps.
+function stripPro(panels: Record<string, PanelConfig>): void {
+  for (const [id, cfg] of Object.entries(panels)) {
+    if (cfg.premium === 'locked') delete panels[id];
+    else if (cfg.premium) delete cfg.premium;
+  }
+}
+[FULL_PANELS, TECH_PANELS, FINANCE_PANELS, COMMODITY_PANELS, ENERGY_PANELS, HAPPY_PANELS].forEach(stripPro);
+
 const VARIANT_PANEL_CONFIGS: Record<PanelVariant, Record<string, PanelConfig>> = {
   full: FULL_PANELS,
   tech: TECH_PANELS,
@@ -1349,8 +1359,8 @@ export function isPanelInVariantDefaults(key: string): boolean {
   return SITE_VARIANT_DEFAULTS.has(key);
 }
 
-export const FREE_MAX_PANELS = 40;
-export const FREE_MAX_SOURCES = 80;
+export const FREE_MAX_PANELS = 1000; // Dristi: no Pro tier, no cap
+export const FREE_MAX_SOURCES = 10000; // Dristi: no Pro tier, no cap
 
 export function isFreePanelCapCounted(
   key: string,

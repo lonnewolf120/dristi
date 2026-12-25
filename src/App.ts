@@ -208,7 +208,6 @@ import { healRawI18nKeysAfterLoad } from '@/utils/i18n-raw-key-healer';
 import { startAccountAuthHandoff } from '@/app/account-auth-handoff';
 import { TierPreferenceHandoff } from '@/app/tier-preference-handoff';
 import { initialRegionFromCache, resolveUserRegion, resolvePreciseUserCoordinates, type PreciseCoordinates } from '@/utils/user-location';
-import { showProBanner } from '@/components/ProBanner';
 import type { BreakingAlert } from '@/services/breaking-news-alerts';
 import { getAuthState, initAuthState, subscribeAuthState } from '@/services/auth-state';
 import { installSignUpResume } from '@/services/sign-up-resume';
@@ -3228,7 +3227,7 @@ export class App {
     this.eventHandlers.setupSearchControls();
     // Mount synchronously before first paint: lazy-loading the top banner shifts
     // #panelsGrid down +45px after paint on mobile (CLS > 0.01).
-    showProBanner(this.state.container);
+    // Dristi: no Pro tier, so no Pro banner.
     this.updateConnectivityUi();
     window.addEventListener('online', this.handleConnectivityChange);
     window.addEventListener('offline', this.handleConnectivityChange);

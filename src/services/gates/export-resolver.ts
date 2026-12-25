@@ -111,7 +111,12 @@ export type ExportGateVerdict =
  *   7. otherwise        → LOCK, refined by billing state so a customer with
  *      stale paid evidence sees "update payment" instead of an upsell.
  */
+// Dristi: no Pro tier. Typed as boolean so the guarded code below stays reachable.
+const DRISTI_NO_PRO: boolean = true;
+
 export function resolveExportLock(input: ExportGateInputs): ExportGateLockReason | null {
+  // Dristi: no Pro tier, so data export is never locked.
+  if (DRISTI_NO_PRO) return null;
   if (input.desktopKeyPresent) return null;
   if (input.authPending) return null;
   if (!input.signedIn) return 'anonymous';
@@ -220,6 +225,8 @@ function decideTabCap(
  *      a customer with stale paid evidence sees "update payment", not an upsell
  */
 export function resolveTabCap(input: ExportGateInputs, currentTabCount: number): TabCapVerdict {
+  // Dristi: no Pro tier, so dashboard tabs are never capped.
+  if (DRISTI_NO_PRO) return UNCAPPED;
   if (input.desktopKeyPresent) return UNCAPPED;
   if (input.authPending) return UNCAPPED;
   if (!input.signedIn) return decideTabCap(input, currentTabCount, FREE_TAB_CAP, 'anonymous');

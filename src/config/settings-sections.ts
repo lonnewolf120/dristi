@@ -113,16 +113,18 @@ export const SETTINGS_GROUPS = [
   {
     id: 'developer', labelKey: 'settings.groups.developer', sections: [
       {
-        id: 'api-keys', labelKey: 'settings.sections.apiKeys', descKey: 'settings.descriptions.apiKeys', owner: 'shell', badge: 'pro',
+        id: 'api-keys', labelKey: 'settings.sections.apiKeys', descKey: 'settings.descriptions.apiKeys', owner: 'shell',
+        available: () => false, // Dristi: no Pro tier
         keywordsKey: 'settings.keywords.apiKeys',
       },
       {
-        id: 'embeds', labelKey: 'settings.sections.embeds', descKey: 'settings.descriptions.embeds', owner: 'shell', badge: 'pro',
-        available: (f) => f.embedAccess,
+        id: 'embeds', labelKey: 'settings.sections.embeds', descKey: 'settings.descriptions.embeds', owner: 'shell',
+        available: () => false, // Dristi: no Pro tier
         keywordsKey: 'settings.keywords.embeds',
       },
       {
         id: 'mcp-clients', labelKey: 'settings.sections.aiAgents', descKey: 'settings.descriptions.aiAgents', owner: 'shell',
+        available: () => false, // Dristi: no Pro tier
         keywordsKey: 'settings.keywords.aiAgents',
       },
     ],
