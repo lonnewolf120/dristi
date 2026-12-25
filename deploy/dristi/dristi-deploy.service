@@ -1,0 +1,9 @@
+[Unit]
+Description=Dristi: deploy the latest pushed commit
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/dristi-deploy
+TimeoutStartSec=45min

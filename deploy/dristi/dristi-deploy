@@ -1,0 +1,78 @@
+#!/bin/bash
+# Dristi pull-based deploy. Run by dristi-deploy.timer every minute as root.
+# Fetches $BRANCH from $REPO_URL; when it moved, rebuilds the app images, swaps
+# the containers and health-checks them. On failure it restores the previous
+# commit and images. Installed at /usr/local/sbin/dristi-deploy; config in
+# /etc/dristi/deploy.env (REPO_URL, BRANCH, optional HEALTH_URL).
+set -uo pipefail
+
+APP_DIR=/opt/dristi
+STATE_DIR=/var/lib/dristi
+LOG=/var/log/dristi-deploy.log
+SEED_LOCK=/run/dristi-seed.lock
+SERVICES=(worldmonitor ais-relay redis-rest)
+IMAGES=(dristi/app:local dristi/ais-relay:local dristi/redis-rest:local)
+
+# shellcheck disable=SC1091
+. /etc/dristi/deploy.env
+: "${REPO_URL:?REPO_URL missing in /etc/dristi/deploy.env}"
+BRANCH=${BRANCH:-dristi}
+HEALTH_URL=${HEALTH_URL:-http://127.0.0.1:3001/}
+export GIT_SSH_COMMAND="ssh -i /root/.ssh/dristi_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+
+exec 9>/run/dristi-deploy.lock
+flock -n 9 || exit 0            # a deploy is already running
+mkdir -p "$STATE_DIR"
+cd "$APP_DIR" || exit 1
+
+git fetch -q "$REPO_URL" "$BRANCH" 2>>"$LOG" || { echo "$(date -Is) fetch failed" >>"$LOG"; exit 1; }
+NEW=$(git rev-parse FETCH_HEAD)
+DEPLOYED=$(cat "$STATE_DIR/deployed-sha" 2>/dev/null || true)
+FAILED=$(cat "$STATE_DIR/failed-sha" 2>/dev/null || true)
+[ "$NEW" = "$DEPLOYED" ] && exit 0
+[ "$NEW" = "$FAILED" ] && exit 0  # don't rebuild a commit that already failed; push a fix
+
+exec >>"$LOG" 2>&1
+echo "=== $(date -Is) deploy $NEW (was ${DEPLOYED:-none})"
+PREV=$(git rev-parse HEAD)
+
+# Keep seeders from starting while we build (build + seeders ran the VM out of
+# memory once). If a pass is already running, build anyway and rely on the retry.
+exec 8>"$SEED_LOCK"
+flock -n 8 || echo "seeders running; building alongside them"
+
+for img in "${IMAGES[@]}"; do
+  docker image inspect "$img" >/dev/null 2>&1 && docker tag "$img" "${img%:local}:prev"
+done
+
+rollback() {
+  echo "!!! $1; rolling back to $PREV"
+  git reset -q --hard "$PREV"
+  for img in "${IMAGES[@]}"; do
+    docker image inspect "${img%:local}:prev" >/dev/null 2>&1 && docker tag "${img%:local}:prev" "$img"
+  done
+  docker compose up -d --no-deps "${SERVICES[@]}"
+  echo "$NEW" >"$STATE_DIR/failed-sha"
+  echo "=== $(date -Is) FAILED $NEW, running $PREV"
+  exit 1
+}
+
+# Tracked files follow the pushed commit. Ignored and untracked files (.env,
+# docker-compose.override.yml, nginx/, certbot/) are left alone.
+git reset -q --hard "$NEW" || rollback "checkout failed"
+
+docker compose build "${SERVICES[@]}" || docker compose build "${SERVICES[@]}" || rollback "build failed"
+docker compose up -d --no-deps "${SERVICES[@]}" || rollback "container swap failed"
+
+ok=
+for _ in $(seq 1 36); do      # up to 3 minutes
+  sleep 5
+  state=$(docker inspect -f '{{.State.Health.Status}}' dristi 2>/dev/null)
+  if [ "$state" = healthy ] && curl -fsS -o /dev/null --max-time 10 "$HEALTH_URL"; then ok=1; break; fi
+done
+[ -n "$ok" ] || rollback "health check failed"
+
+echo "$NEW" >"$STATE_DIR/deployed-sha"
+rm -f "$STATE_DIR/failed-sha"
+docker image prune -f >/dev/null
+echo "=== $(date -Is) OK $NEW"
